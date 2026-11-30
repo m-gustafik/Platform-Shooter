@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://p2i6kvtlevvn"]
+
+[ext_resource type="Script" uid="uid://bi4vftct2h317" path="res://scripts/kill_zone.gd" id="1_kebdr"]
+
+[node name="KillZone" type="Area2D" unique_id=1829965480]
+collision_mask = 2
+script = ExtResource("1_kebdr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

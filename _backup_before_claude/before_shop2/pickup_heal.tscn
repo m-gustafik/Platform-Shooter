@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bpm28ngrbqeh8"]
+
+[ext_resource type="Script" uid="uid://78cheq4mm148" path="res://scripts/pickup_heal.gd" id="1_5tiat"]
+[ext_resource type="Texture2D" uid="uid://dd0bk4g7xbms" path="res://assets/sprites/Heal_placeholder.png" id="1_8dvr8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjnwt"]
+atlas = ExtResource("1_8dvr8")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jkwjb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjnwt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxfsj"]
+size = Vector2(10, 10)
+
+[node name="Pickup_Heal" type="Area2D" unique_id=1258632710]
+collision_mask = 2
+script = ExtResource("1_5tiat")
+heal_amount = 50
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=628386356]
+position = Vector2(4.7683716e-07, 4.7683716e-07)
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_jkwjb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508721143]
+shape = SubResource("RectangleShape2D_hxfsj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

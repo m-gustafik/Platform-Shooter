@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b86cncsoddn1p"]
+
+[ext_resource type="Script" uid="uid://2vi7givi8v8s" path="res://scripts/bullet.gd" id="1_mkf8s"]
+[ext_resource type="Texture2D" uid="uid://y7yj02evcrbk" path="res://assets/sprites/Bullet.png" id="2_y25gk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5glv"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jkwjb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5glv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xy32b"]
+size = Vector2(4, 2)
+
+[node name="Bullet" type="Area2D" unique_id=1547412465]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_mkf8s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267645376]
+scale = Vector2(0.375, 0.375)
+sprite_frames = SubResource("SpriteFrames_jkwjb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=124206286]
+shape = SubResource("RectangleShape2D_xy32b")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2053502138]
+rect = Rect2(117, -10, 4, 2)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

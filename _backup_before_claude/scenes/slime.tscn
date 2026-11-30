@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bsqhst67xpqpe"]
+
+[ext_resource type="Texture2D" uid="uid://bejwkosdpt6rm" path="res://assets/sprites/slime_green.png" id="1_5jc4t"]
+[ext_resource type="Script" uid="uid://bbyoqhyomkt1e" path="res://scripts/slime.gd" id="1_n6pvg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppcr1"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jayke"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2002g"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bratd"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ma2nf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppcr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jayke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2002g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bratd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xy32b"]
+size = Vector2(10, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xlq5"]
+size = Vector2(10, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ma2nf"]
+bg_color = Color(0, 0, 0, 0.22745098)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxfsj"]
+bg_color = Color(0, 0.686638, 3.85046e-07, 1)
+
+[node name="Slime" type="CharacterBody2D" unique_id=1145864242]
+collision_layer = 8
+script = ExtResource("1_n6pvg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1232684715]
+sprite_frames = SubResource("SpriteFrames_ma2nf")
+autoplay = "default"
+frame = 1
+frame_progress = 0.8945263
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1806735266]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_xy32b")
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=41763075]
+position = Vector2(0, 5)
+target_position = Vector2(7, 0)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=389251407]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=466786300]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_3xlq5")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=771926264]
+offset_left = -9.0
+offset_top = -6.0
+offset_right = 9.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/background = SubResource("StyleBoxFlat_ma2nf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hxfsj")
+value = 100.0
+show_percentage = false
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

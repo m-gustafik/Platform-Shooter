@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://kalkqttfxjmt"]
+
+[ext_resource type="Script" uid="uid://c48vxw753td77" path="res://scripts/hud.gd" id="1_ahhtf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkwjb"]
+bg_color = Color(0, 0, 0, 0.72156864)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxfsj"]
+bg_color = Color(0, 0.56078434, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.889132e-06, 0.44033596, 0, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
+bg_color = Color(0.64705884, 0.6117647, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5038068, 0.47571415, 3.85046e-07, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="HUD" type="CanvasLayer" unique_id=465552320]
+script = ExtResource("1_ahhtf")
+
+[node name="Control" type="Control" parent="." unique_id=392651808]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = 2.0
+offset_right = -4.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Control" unique_id=887253331]
+layout_mode = 0
+offset_left = 874.0
+offset_top = 14.0
+offset_right = 1137.0
+offset_bottom = 58.0
+theme_override_styles/background = SubResource("StyleBoxFlat_jkwjb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hxfsj")
+value = 70.0
+
+[node name="AmmoBar" type="ProgressBar" parent="Control" unique_id=550519038]
+layout_mode = 0
+offset_left = 874.0
+offset_top = 72.0
+offset_right = 1137.0
+offset_bottom = 116.0
+theme_override_styles/background = SubResource("StyleBoxFlat_jkwjb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ahhtf")
+value = 70.0
+show_percentage = false
+
+[node name="DevMenuButton" type="MenuButton" parent="Control" unique_id=353064908]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 143.75
+offset_bottom = 37.0
+text = "Dev_mode"
+flat = false
+item_count = 5
+popup/item_0/text = "God_mode"
+popup/item_0/checkable = 1
+popup/item_0/id = 0
+popup/item_1/text = "Infinire_ammo"
+popup/item_1/checkable = 1
+popup/item_1/id = 1
+popup/item_2/text = "Flying_mode"
+popup/item_2/checkable = 1
+popup/item_2/id = 2
+popup/item_3/text = "Heal_Player"
+popup/item_3/id = 3
+popup/item_4/text = "Reload_Scene"
+popup/item_4/id = 4

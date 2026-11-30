@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/slime_purple.png" id="1_5jc4t"]
+[ext_resource type="Script" path="res://scripts/jumper.gd" id="1_n6pvg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppcr1"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jayke"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2002g"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bratd"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ma2nf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppcr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jayke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2002g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bratd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xy32b"]
+size = Vector2(10, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xlq5"]
+size = Vector2(10, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ma2nf"]
+bg_color = Color(0, 0, 0, 0.22745098)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxfsj"]
+bg_color = Color(0.62, 0.2, 0.85, 1)
+
+[node name="Jumper" type="CharacterBody2D" unique_id=621484827]
+collision_layer = 8
+script = ExtResource("1_n6pvg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=630973758]
+sprite_frames = SubResource("SpriteFrames_ma2nf")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1167249268]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_xy32b")
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=471019368]
+position = Vector2(0, 5)
+target_position = Vector2(8, 0)
+
+[node name="LedgeCheck" type="RayCast2D" parent="." unique_id=263645408]
+position = Vector2(8, 8)
+target_position = Vector2(0, 10)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1124515175]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=506788454]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_3xlq5")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1577419698]
+offset_left = -9.0
+offset_top = -6.0
+offset_right = 9.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/background = SubResource("StyleBoxFlat_ma2nf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hxfsj")
+value = 100.0
+show_percentage = false
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

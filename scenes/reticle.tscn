@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bs8d52p25pj0h"]
+
+[ext_resource type="Script" uid="uid://b07hkd1a3eq4o" path="res://scripts/reticle.gd" id="1_c7ocu"]
+[ext_resource type="Texture2D" uid="uid://digk56te2iy4y" path="res://assets/sprites/Aim_Redical-Sheet.png" id="2_fnin5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aey4q"]
+atlas = ExtResource("2_fnin5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on8al"]
+atlas = ExtResource("2_fnin5")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akh6u"]
+atlas = ExtResource("2_fnin5")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7ocu"]
+atlas = ExtResource("2_fnin5")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jkwjb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aey4q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_on8al")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aey4q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akh6u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7ocu")
+}],
+"loop": 1,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[node name="Reticle" type="Node2D" unique_id=1475439152]
+z_index = 5
+script = ExtResource("1_c7ocu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=790992663]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_jkwjb")
+animation = &"shoot"
